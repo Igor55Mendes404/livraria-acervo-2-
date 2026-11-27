@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciador de Acervo - Livraria</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="container topo-flex">
+      <h1>Acervo da Livraria</h1>
+      <a href="cadastro.html" class="btn btn-primario">+ Novo Livro</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpis" aria-label="Indicadores do Acervo">
+      <article class="kpi-card">
+        <span>Títulos Cadastrados</span>
+        <strong id="kpi-titulos">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span>Exemplares em Estoque</span>
+        <strong id="kpi-exemplares">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span>Valor Total do Acervo</span>
+        <strong id="kpi-valor">R$ 0,00</strong>
+      </article>
+    </section>
+
+    <section class="barra-busca">
+      <label for="campo-busca">Pesquisar por título:</label>
+      <input type="search" id="campo-busca" placeholder="Digite o título do livro (busca automática)...">
+    </section>
+
+    <section class="tabela-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>ISBN</th>
+            <th>Categoria</th>
+            <th>Preço</th>
+            <th>Qtd.</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="lista-livros"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -36,3 +36,8 @@ th { background: #f8fafc; font-size: 0.85rem; text-transform: uppercase; color: 
 .feedback.sucesso { color: #15803d; }
 
 @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.btn-excluir:hover { background: #b91c1c; }
+.btn-editar:hover { background: #0369a1; }
+td .btn { margin-right: 6px; }
+.acoes-form { display: flex; gap: 8px; }

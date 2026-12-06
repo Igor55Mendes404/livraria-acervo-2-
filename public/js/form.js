@@ -6,9 +6,17 @@ const editId = params.get('id');
 async function carregarParaEdicao() {
   if (!editId) return;
   document.getElementById('titulo-pagina').textContent = 'Editar Livro';
-  const resp = await fetch(`../api/livros_listar.php?id=${encodeURIComponent(editId)}`);
-  const { livro } = await resp.json();
-  if (!livro) return;
+  try {
+    const resp = await fetch(`../api/livros_listar.php?id=${encodeURIComponent(editId)}`);
+    var { livro } = await resp.json();
+  } catch (erro) {
+    feedback.textContent = 'Não foi possível carregar o livro.';
+    return;
+  }
+  if (!livro) {
+    feedback.textContent = 'Livro não encontrado.';
+    return;
+  }
 
   document.getElementById('livro-id').value = livro.id;
   document.getElementById('titulo').value = livro.titulo;
@@ -34,18 +42,25 @@ form.addEventListener('submit', async (e) => {
     quantidade: parseInt(document.getElementById('quantidade').value, 10)
   };
 
-  if (payload.isbn.replace(/\D/g, '').length < 10) {
-    feedback.textContent = 'Informe um ISBN válido (10 ou 13 dígitos).';
+  const digitosIsbn = payload.isbn.replace(/\D/g, '').length;
+  if (digitosIsbn < 10 || digitosIsbn > 13) {
+    feedback.textContent = 'Informe um ISBN válido (10 a 13 dígitos).';
     return;
   }
 
   const endpoint = payload.id ? '../api/livro_atualizar.php' : '../api/livro_criar.php';
-  const resp = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  });
-  const resultado = await resp.json();
+  let resp, resultado;
+  try {
+    resp = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    resultado = await resp.json();
+  } catch (erro) {
+    feedback.textContent = 'Falha de comunicação com o servidor.';
+    return;
+  }
 
   if (!resp.ok) {
     feedback.textContent = resultado.erro || 'Erro ao salvar.';

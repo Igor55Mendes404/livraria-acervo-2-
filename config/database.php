@@ -16,8 +16,9 @@ $options = [
 try {
     $pdo = new PDO($dsn, $user, $pass, $options);
 } catch (PDOException $e) {
+    error_log('Erro de conexão com o banco: ' . $e->getMessage());
     http_response_code(500);
     header('Content-Type: application/json; charset=utf-8');
-    echo json_encode(['erro' => 'Falha na conexão com o banco: ' . $e->getMessage()]);
+    echo json_encode(['erro' => 'Falha na conexão com o banco de dados.']);
     exit;
 }

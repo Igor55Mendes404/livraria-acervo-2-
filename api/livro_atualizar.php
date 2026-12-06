@@ -18,10 +18,25 @@ if ($id <= 0 || $titulo === '' || $autor === '' || $isbn === '' || $categoria ==
     exit;
 }
 
+$isbnDigitos = strlen(preg_replace('/\D/', '', $isbn));
+if ($isbnDigitos < 10 || $isbnDigitos > 13) {
+    http_response_code(400);
+    echo json_encode(['erro' => 'Informe um ISBN válido (10 a 13 dígitos).']);
+    exit;
+}
+
 try {
     $sql = 'UPDATE livros
             SET titulo = :titulo, autor = :autor, isbn = :isbn, categoria = :categoria, preco = :preco, quantidade = :quantidade
             WHERE id = :id';
+    $existe = $pdo->prepare('SELECT id FROM livros WHERE id = :id');
+    $existe->execute([':id' => $id]);
+    if (!$existe->fetch()) {
+        http_response_code(404);
+        echo json_encode(['erro' => 'Livro não encontrado.']);
+        exit;
+    }
+
     $stmt = $pdo->prepare($sql);
     $stmt->execute([
         ':id'         => $id,

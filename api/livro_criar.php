@@ -17,6 +17,13 @@ if ($titulo === '' || $autor === '' || $isbn === '' || $categoria === '' || $pre
     exit;
 }
 
+$isbnDigitos = strlen(preg_replace('/\D/', '', $isbn));
+if ($isbnDigitos < 10 || $isbnDigitos > 13) {
+    http_response_code(400);
+    echo json_encode(['erro' => 'Informe um ISBN válido (10 a 13 dígitos).']);
+    exit;
+}
+
 try {
     $sql = 'INSERT INTO livros (titulo, autor, isbn, categoria, preco, quantidade)
             VALUES (:titulo, :autor, :isbn, :categoria, :preco, :quantidade)';

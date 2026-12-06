@@ -1,4 +1,5 @@
 const API_LISTAR = '../api/livros_listar.php';
+const API_EXCLUIR = '../api/livro_excluir.php';
 
 function formatarMoeda(valor) {
     const numero = Number(valor || 0);
@@ -30,7 +31,9 @@ function renderizarKpis(kpis, livros) {
         );
 
     const elTitulos = document.getElementById('kpi-titulos');
-    const elEstoque = document.getElementById('kpi-estoque');
+    const elEstoque =
+        document.getElementById('kpi-exemplares') ||
+        document.getElementById('kpi-estoque');
     const elValor = document.getElementById('kpi-valor');
 
     if (elTitulos) elTitulos.textContent = totalTitulos;
@@ -68,8 +71,8 @@ function renderizarTabela(livros) {
                 <td>${escaparHtml(formatarMoeda(livro.preco))}</td>
                 <td>${escaparHtml(livro.quantidade)}</td>
                 <td>
-                    <a href="cadastro.html?id=${encodeURIComponent(livro.id)}" class="btn-acao">Editar</a>
-                    <button type="button" class="btn-excluir" data-id="${escaparHtml(livro.id)}">Excluir</button>
+                    <a href="cadastro.html?id=${encodeURIComponent(livro.id)}" class="btn btn-editar">Editar</a>
+                    <button type="button" class="btn btn-excluir" data-id="${escaparHtml(livro.id)}">Excluir</button>
                 </td>
             </tr>
         `
@@ -99,10 +102,41 @@ async function carregarAcervo(busca = '') {
     }
 }
 
+
+async function excluirLivro(id) {
+    if (!confirm('Tem certeza que deseja excluir este livro?')) return;
+
+    try {
+        const resposta = await fetch(API_EXCLUIR, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: Number(id) })
+        });
+        const resultado = await resposta.json();
+
+        if (!resposta.ok) {
+            alert(resultado.erro || 'Erro ao excluir o livro.');
+            return;
+        }
+
+        const campo = document.getElementById('campo-busca');
+        carregarAcervo(campo ? campo.value.trim() : '');
+    } catch (erro) {
+        console.error('Erro ao excluir:', erro);
+        alert('Falha de comunicação com o servidor.');
+    }
+}
+
+document.addEventListener('click', (evento) => {
+    const botao = evento.target.closest('.btn-excluir');
+    if (botao) excluirLivro(botao.dataset.id);
+});
+
 document.addEventListener('DOMContentLoaded', () => {
     carregarAcervo();
 
     const campoBusca =
+        document.getElementById('campo-busca') ||
         document.getElementById('busca') ||
         document.getElementById('pesquisa') ||
         document.querySelector('input[type="search"], input[type="text"]');

@@ -17,6 +17,6 @@ CREATE TABLE IF NOT EXISTS livros (
 );
 
 INSERT INTO livros (titulo, autor, isbn, categoria, preco, quantidade) VALUES
-('Dom Casmurro', 'Machado de Assis', '9788525406958', 'Literatura Brasileira', 44.90, 12),
-('Clean Code', 'Robert C. Martin', '9780132350884', 'Tecnologia', 119.00, 7),
-('O Hobbit', 'J.R.R. Tolkien', '9788595084742', 'Fantasia', 59.90, 15);
+('Dom Casmurro', 'Machado de Assis', '978852566958', 'Literatura Brasileira', 44.90, 12),
+('Clean Code', 'Robert C. Martin', '9780132350664', 'Tecnologia', 119.00, 7),
+('O Hobbit', 'J.R.R. Tolkien', '9788566084742', 'Fantasia', 59.90, 15);
